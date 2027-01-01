@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline';" />
+  <title>Blue Angel Uni — أحمد البشير</title>
+  <style>
+    :root {
+      --bg: #060d1f;
+      --card: rgba(13, 27, 58, 0.78);
+      --accent: #38bdf8;
+      --accent2: #2563eb;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.28);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; color: var(--text); min-height: 100vh;
+      background: radial-gradient(circle at 20% 15%, rgba(37,99,235,.35), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(56,189,248,.22), transparent 50%),
+                  var(--bg);
+      display: flex; flex-direction: column;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; backdrop-filter: blur(14px);
+      background: rgba(6, 13, 31, 0.82); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .badge {
+      width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #041024;
+    }
+    .pill-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
+      border-bottom: 1px solid var(--border); background: rgba(9, 18, 40, 0.6);
+    }
+    .pill {
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 13px;
+    }
+    .pill.active {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #041024; font-weight: 700; border-color: transparent;
+    }
+    main { flex: 1; padding: 16px; max-width: 980px; width: 100%; margin: 0 auto; }
+    .page { display: none; animation: fade .25s ease; }
+    .page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; backdrop-filter: blur(12px);
+    }
+    .stories { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .story { min-width: 74px; text-align: center; font-size: 12px; color: var(--muted); }
+    .ring {
+      width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 50%; padding: 3px;
+      background: linear-gradient(45deg, #38bdf8, #818cf8, #2563eb);
+    }
+    .ring > div {
+      width: 100%; height: 100%; border-radius: 50%; background: #0b1633;
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #041024; border: 0; border-radius: 12px; padding: 9px 14px;
+      font-weight: 700; cursor: pointer;
+    }
+    .btn.ghost { background: rgba(56,189,248,.14); color: var(--text); border: 1px solid var(--border); }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; margin-top: 8px;
+      background: rgba(4, 10, 24, 0.75); color: var(--text); border: 1px solid var(--border);
+    }
+    .pager {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border-top: 1px solid var(--border); background: rgba(6, 13, 31, 0.88);
+    }
+    .log { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .msg { padding: 9px 12px; border-radius: 12px; background: rgba(56,189,248,.12); font-size: 13px; }
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 99; display: none; place-items: center;
+      background: rgba(4, 9, 22, 0.94); backdrop-filter: blur(16px); padding: 20px;
+    }
+    .lock-screen.show { display: grid; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="badge">✦</div>
+      <div>Blue Angel Uni <span style="color:var(--muted);font-size:12px;">• أحمد البشير</span></div>
+    </div>
+    <button class="btn ghost" onclick="lockApp()">قفل 🔒</button>
+  </header>
+
+  <div class="pill-bar" id="tabs"></div>
+
+  <main>
+    <section class="page" data-title="1. السوشيال">
+      <div class="stories">
+        <div class="story"><div class="ring"><div>📚</div></div>الكتب</div>
+        <div class="story"><div class="ring"><div>🎧</div></div>صوتيات</div>
+        <div class="story"><div class="ring"><div>🎬</div></div>خلفيات</div>
+        <div class="story"><div class="ring"><div>⚡</div></div>ملخصات</div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>بوستر تفاعلي (نمط فيسبوك/إنستغرام)</h3>
+          <p style="color:var(--muted);font-size:14px;">نشر منشورات سريعة مع تعليقات علوية وحفظ للمفضلة.</p>
+          <input id="danmuInput" placeholder="اكتب تعليقاً يظهر في الشريط العلوي..." />
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn" onclick="addDanmu()">إرسال تعليق</button>
+            <button class="btn ghost" onclick="likePost(this)">♥ إعجاب (0)</button>
+          </div>
+          <div class="log" id="danmuList"></div>
+        </div>
+        <div class="card">
+          <h3>أدوات الصفحة الأولى</h3>
+          <p style="color:var(--muted);font-size:14px;">تبديل سريع بين الأقسام وبطاقات المنشورات.</p>
+          <button class="btn ghost" onclick="goPage(1)">الانتقال لمكتبة PDF ←</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-title="2. المكتبة والنقل">
+      <div class="grid">
+        <div class="card">
+          <h3>نقل وإدارة ملفات PDF</h3>
+          <p style="color:var(--muted);font-size:14px;">يتم فحص النوع والامتداد محلياً قبل إضافته لقائمة الطلاب.</p>
+          <input type="file" id="pdfPicker" accept=".pdf,application/pdf" multiple />
+          <div class="log" id="fileQueue"></div>
+        </div>
+        <div class="card">
+          <h3>فهارس المجلدات المجانية</h3>
+          <p style="color:var(--muted);font-size:14px;">اربط روابط GitHub Releases للكتب الثقيلة للحفاظ على سرعة الموقع.</p>
+          <input id="releaseUrl" placeholder="ألصق رابط ملف أو Release..." />
+          <button class="btn" style="margin-top:10px;" onclick="addLink()">إضافة للمجلد</button>
+          <div class="log" id="linkList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-title="3. الشات">
+      <div class="card">
+        <h3>غرفة نقاش (محلية فورية — مجانية)</h3>
+        <select id="chatMode">
+          <option value="جماعي">شات جماعي</option>
+          <option value="خاص">شات خاص</option>
+        </select>
+        <input id="chatText" placeholder="اكتب رسالتك..." />
+        <button class="btn" style="margin-top:10px;" onclick="sendChat()">إرسال</button>
+        <div class="log" id="chatLog"></div>
+      </div>
+    </section>
+
+    <section class="page" data-title="4. الأمان">
+      <div class="card">
+        <h3>تحقق OTP محلي + إدارة الجلسة</h3>
+        <p style="color:var(--muted);font-size:14px;">في الاستضافة المجانية الثابتة يُولّد رمز مؤقت للتحقق المحلي.</p>
+        <button class="btn" onclick="genOtp()">توليد رمز تحقق (6 أرقام)</button>
+        <div class="msg" id="otpBox" style="margin-top:10px;">لم يُولّد رمز بعد</div>
+      </div>
+    </section>
+
+    <section class="page" data-title="5. المطور">
+      <div class="card">
+        <h3>أحمد البشير — Blue Angel Uni</h3>
+        <p style="color:var(--muted);font-size:14px;">واجهة متعددة الصفحات مصممة للنشر المجاني عبر GitHub Pages.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="pager">
+    <button class="btn ghost" onclick="goPage(current - 1)">الصفحة السابقة</button>
+    <span id="pageIndicator">1 / 5</span>
+    <button class="btn ghost" onclick="goPage(current + 1)">الصفحة التالية</button>
+  </div>
+
+  <div class="lock-screen" id="lockScreen">
+    <div class="card" style="max-width:340px;text-align:center;">
+      <h3>الجلسة مقفلة</h3>
+      <input type="password" id="pinInput" placeholder="أدخل رمز PIN (مثال: 1234)" />
+      <button class="btn" style="margin-top:12px;width:100%;" onclick="unlockApp()">فتح</button>
+    </div>
+  </div>
+
+  <script>
+    const pages = [...document.querySelectorAll('.page')];
+    const tabsEl = document.getElementById('tabs');
+    let current = 0, likes = 0, pin = '1234';
+
+    pages.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.className = 'pill';
+      b.textContent = p.dataset.title;
+      b.onclick = () => goPage(i);
+      tabsEl.appendChild(b);
+    });
+
+    function goPage(i) {
+      current = (i + pages.length) % pages.length;
+      pages.forEach((p, idx) => p.classList.toggle('active', idx === current));
+      [...tabsEl.children].forEach((b, idx) => b.classList.toggle('active', idx === current));
+      document.getElementById('pageIndicator').textContent = `${current + 1} / ${pages.length}`;
+    }
+    goPage(0);
+
+    function esc(s) {
+      const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
+    }
+    function likePost(btn) { likes++; btn.textContent = `♥ إعجاب (${likes})`; }
+    function addDanmu() {
+      const v = danmuInput.value.trim(); if (!v) return;
+      danmuList.insertAdjacentHTML('afterbegin', `<div class="msg">▲ ${esc(v)}</div>`);
+      danmuInput.value = '';
+    }
+    pdfPicker.addEventListener('change', () => {
+      for (const f of pdfPicker.files) {
+        const ok = f.name.toLowerCase().endsWith('.pdf');
+        fileQueue.insertAdjacentHTML('afterbegin',
+          `<div class="msg">${ok ? '📄' : '⚠️ مرفوض:'} ${esc(f.name)} (${(f.size/1024).toFixed(1)} KB)</div>`);
+      }
+    });
+    function addLink() {
+      const u = releaseUrl.value.trim();
+      if (!/^https:\/\//i.test(u)) return alert('استخدم رابطاً يبدأ بـ https://');
+      linkList.insertAdjacentHTML('afterbegin', `<div class="msg">🔗 ${esc(u)}</div>`);
+      releaseUrl.value = '';
+    }
+    function sendChat() {
+      const t = chatText.value.trim(); if (!t) return;
+      chatLog.insertAdjacentHTML('afterbegin', `<div class="msg">[${esc(chatMode.value)}] ${esc(t)}</div>`);
+      chatText.value = '';
+    }
+    function genOtp() {
+      const arr = new Uint32Array(1); crypto.getRandomValues(arr);
+      otpBox.textContent = 'رمزك المؤقت: ' + String(arr[0] % 1000000).padStart(6, '0');
+    }
+    function lockApp() { lockScreen.classList.add('show'); }
+    function unlockApp() {
+      if (pinInput.value === pin) { lockScreen.classList.remove('show'); pinInput.value = ''; }
+    }
+  </script>
+</body>
+</html>
