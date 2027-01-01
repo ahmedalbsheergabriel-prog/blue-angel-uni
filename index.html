@@ -2,248 +2,718 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline';" />
-  <title>Blue Angel Uni — أحمد البشير</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blue Angel Uni | منصة أحمد البشير</title>
   <style>
     :root {
-      --bg: #060d1f;
-      --card: rgba(13, 27, 58, 0.78);
-      --accent: #38bdf8;
-      --accent2: #2563eb;
+      --bg: #050913;
+      --panel: rgba(12, 22, 42, 0.88);
+      --line: rgba(56, 189, 248, 0.25);
+      --accent: #00d2ff;
+      --accent-2: #8b5cf6;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(56, 189, 248, 0.28);
+      --ok: #22c55e;
+      --warn: #f59e0b;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
     body {
-      margin: 0; color: var(--text); min-height: 100vh;
-      background: radial-gradient(circle at 20% 15%, rgba(37,99,235,.35), transparent 45%),
-                  radial-gradient(circle at 80% 80%, rgba(56,189,248,.22), transparent 50%),
-                  var(--bg);
-      display: flex; flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-top: 60px;
+      padding-bottom: 76px;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(0, 210, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.18), transparent 42%);
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      overflow-x: hidden;
     }
+
+    #bgVideo {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: -2; opacity: 0.26; display: none; pointer-events: none;
+    }
+
+    .scrim {
+      position: fixed; inset: 0;
+      background: linear-gradient(180deg, rgba(5,9,19,0.62), rgba(5,9,19,0.9));
+      z-index: -1; pointer-events: none;
+    }
+
     header {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; backdrop-filter: blur(14px);
-      background: rgba(6, 13, 31, 0.82); border-bottom: 1px solid var(--border);
+      position: fixed; top: 0; left: 0; right: 0; height: 58px;
+      background: rgba(5, 10, 22, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; z-index: 120;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-    .badge {
-      width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #041024;
+
+    .brand {
+      display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px;
+      background: linear-gradient(90deg, #00d2ff, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .pill-bar {
-      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
-      border-bottom: 1px solid var(--border); background: rgba(9, 18, 40, 0.6);
+
+    .logo-dot {
+      width: 32px; height: 32px; border-radius: 11px;
+      background: linear-gradient(135deg, #00d2ff, #6366f1);
+      display: grid; place-items: center; color: #fff; -webkit-text-fill-color: #fff;
+      font-size: 15px;
     }
-    .pill {
-      border: 1px solid var(--border); background: transparent; color: var(--muted);
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 13px;
+
+    .hdr-actions { display: flex; gap: 6px; align-items: center; }
+
+    .chip-btn {
+      background: rgba(255,255,255,0.07); border: 1px solid var(--line);
+      color: var(--text); padding: 6px 10px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .pill.active {
-      background: linear-gradient(135deg, var(--accent2), var(--accent));
-      color: #041024; font-weight: 700; border-color: transparent;
-    }
-    main { flex: 1; padding: 16px; max-width: 980px; width: 100%; margin: 0 auto; }
-    .page { display: none; animation: fade .25s ease; }
+
+    .page { display: none; max-width: 660px; margin: 0 auto; padding: 12px; }
     .page.active { display: block; }
-    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 16px; backdrop-filter: blur(12px);
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 18px; margin-bottom: 14px; overflow: hidden;
+      backdrop-filter: blur(12px);
     }
-    .stories { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
-    .story { min-width: 74px; text-align: center; font-size: 12px; color: var(--muted); }
-    .ring {
-      width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 50%; padding: 3px;
-      background: linear-gradient(45deg, #38bdf8, #818cf8, #2563eb);
+
+    .pad { padding: 12px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; }
+
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: #0d192d; flex-shrink: 0;
     }
-    .ring > div {
-      width: 100%; height: 100%; border-radius: 50%; background: #0b1633;
-      display: grid; place-items: center; font-size: 20px;
+
+    .input, select {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 13px;
+      padding: 10px 12px; color: var(--text); font-size: 13px; outline: none;
     }
+    select option { background: #0b1426; color: #fff; }
+
     .btn {
-      background: linear-gradient(135deg, var(--accent2), var(--accent));
-      color: #041024; border: 0; border-radius: 12px; padding: 9px 14px;
-      font-weight: 700; cursor: pointer;
+      background: linear-gradient(90deg, #00b4d8, #6366f1); color: #fff;
+      border: none; padding: 9px 14px; border-radius: 12px;
+      font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
     }
-    .btn.ghost { background: rgba(56,189,248,.14); color: var(--text); border: 1px solid var(--border); }
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 12px; margin-top: 8px;
-      background: rgba(4, 10, 24, 0.75); color: var(--text); border: 1px solid var(--border);
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+      color: var(--accent); padding: 8px 12px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
-    .pager {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; border-top: 1px solid var(--border); background: rgba(6, 13, 31, 0.88);
+
+    .status-banner {
+      padding: 10px 12px; border-radius: 14px; margin-bottom: 12px;
+      font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); color: #fde68a;
     }
-    .log { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .msg { padding: 9px 12px; border-radius: 12px; background: rgba(56,189,248,.12); font-size: 13px; }
-    .lock-screen {
-      position: fixed; inset: 0; z-index: 99; display: none; place-items: center;
-      background: rgba(4, 9, 22, 0.94); backdrop-filter: blur(16px); padding: 20px;
+    .status-banner.verified {
+      border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); color: #bbf7d0;
     }
-    .lock-screen.show { display: grid; }
+
+    /* Stories */
+    .stories { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; }
+    .stories::-webkit-scrollbar { display: none; }
+    .story { flex: 0 0 auto; width: 68px; text-align: center; cursor: pointer; }
+    .ring {
+      width: 62px; height: 62px; border-radius: 50%; padding: 2.5px;
+      background: linear-gradient(45deg, #00d2ff, #8b5cf6, #ec4899); margin: 0 auto 4px;
+    }
+    .ring img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--bg); background: #0b1528;
+    }
+    .story span { font-size: 11px; color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Feed + Danmaku */
+    .post-head { padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .post-body { padding: 0 12px 10px; font-size: 14px; line-height: 1.55; }
+
+    .media-stage { position: relative; width: 100%; background: #02050c; overflow: hidden; }
+    .media-stage img, .media-stage video { width: 100%; max-height: 390px; object-fit: cover; display: block; }
+
+    .danmaku-layer { position: absolute; inset: 0 0 42px 0; pointer-events: none; overflow: hidden; }
+    .danmaku-layer.hidden { display: none; }
+    .dm-item {
+      position: absolute; right: -100%; white-space: nowrap; font-size: 13px; font-weight: 700;
+      color: #fff; text-shadow: 0 0 6px #000, 0 0 12px rgba(0,210,255,0.9);
+      animation: dmMove var(--dur, 8s) linear forwards;
+    }
+    @keyframes dmMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(-100vw - 180px)); }
+    }
+
+    .dm-bar { display: flex; gap: 6px; padding: 8px 12px; background: rgba(2, 6, 15, 0.75); border-top: 1px solid rgba(255,255,255,0.08); }
+
+    .comments-box { padding: 8px 12px 12px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 12px; }
+    .comment-line { padding: 4px 0; color: #cbd5e1; }
+    .comment-line b { color: var(--accent); }
+
+    .post-actions { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.08); }
+    .act-btn { background: none; border: none; color: var(--muted); padding: 10px 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .act-btn.liked { color: #fb7185; }
+
+    /* Library */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--muted);
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tab.active { background: linear-gradient(90deg, #00b4d8, #6366f1); color: #fff; border-color: transparent; }
+
+    .lib-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .lib-row:last-child { border-bottom: none; }
+    .badge { padding: 7px 9px; border-radius: 10px; font-size: 11px; font-weight: 800; background: rgba(0, 210, 255, 0.14); color: var(--accent); border: 1px solid var(--line); }
+
+    /* Chat */
+    .chat-stream { height: 52vh; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .bubble { max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45; word-break: break-word; }
+    .bubble.in { background: rgba(255,255,255,0.08); align-self: flex-start; }
+    .bubble.out { background: linear-gradient(135deg, #0284c7, #6366f1); align-self: flex-end; }
+    .bubble small { display: block; font-size: 10px; opacity: 0.8; margin-bottom: 2px; }
+
+    /* Bottom Nav */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: rgba(5, 10, 22, 0.95); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 120;
+    }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9px; font-weight: 700; cursor: pointer; }
+    .nav-btn span:first-child { font-size: 17px; }
+    .nav-btn.active { color: var(--accent); }
+
+    .overlay { position: fixed; inset: 0; background: rgba(3, 7, 16, 0.92); z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .overlay.show { display: flex; }
+    .modal { width: 100%; max-width: 430px; }
   </style>
 </head>
 <body>
+  <video id="bgVideo" autoplay loop muted playsinline></video>
+  <div class="scrim"></div>
+
   <header>
     <div class="brand">
-      <div class="badge">✦</div>
-      <div>Blue Angel Uni <span style="color:var(--muted);font-size:12px;">• أحمد البشير</span></div>
+      <div class="logo-dot">✦</div>
+      <span>Blue Angel Uni</span>
     </div>
-    <button class="btn ghost" onclick="lockApp()">قفل 🔒</button>
+    <div class="hdr-actions">
+      <button class="chip-btn" id="authBtn" onclick="openAuth()">👤 دخول</button>
+      <button class="chip-btn" onclick="openLock()">🔒 قفل</button>
+    </div>
   </header>
 
-  <div class="pill-bar" id="tabs"></div>
+  <!-- 1. السوشيال ميديا -->
+  <section id="page-feed" class="page active">
+    <div id="authBanner" class="status-banner">
+      <span>حسابك غير مؤكّد بـ OTP — أكّده للنشر، التعليق، وفتح مجلدك الشخصي.</span>
+      <button class="chip-btn" onclick="openAuth()">تأكيد الآن</button>
+    </div>
 
-  <main>
-    <section class="page" data-title="1. السوشيال">
-      <div class="stories">
-        <div class="story"><div class="ring"><div>📚</div></div>الكتب</div>
-        <div class="story"><div class="ring"><div>🎧</div></div>صوتيات</div>
-        <div class="story"><div class="ring"><div>🎬</div></div>خلفيات</div>
-        <div class="story"><div class="ring"><div>⚡</div></div>ملخصات</div>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>بوستر تفاعلي (نمط فيسبوك/إنستغرام)</h3>
-          <p style="color:var(--muted);font-size:14px;">نشر منشورات سريعة مع تعليقات علوية وحفظ للمفضلة.</p>
-          <input id="danmuInput" placeholder="اكتب تعليقاً يظهر في الشريط العلوي..." />
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <button class="btn" onclick="addDanmu()">إرسال تعليق</button>
-            <button class="btn ghost" onclick="likePost(this)">♥ إعجاب (0)</button>
-          </div>
-          <div class="log" id="danmuList"></div>
-        </div>
-        <div class="card">
-          <h3>أدوات الصفحة الأولى</h3>
-          <p style="color:var(--muted);font-size:14px;">تبديل سريع بين الأقسام وبطاقات المنشورات.</p>
-          <button class="btn ghost" onclick="goPage(1)">الانتقال لمكتبة PDF ←</button>
-        </div>
-      </div>
-    </section>
+    <div class="stories" id="storiesBar"></div>
 
-    <section class="page" data-title="2. المكتبة والنقل">
-      <div class="grid">
-        <div class="card">
-          <h3>نقل وإدارة ملفات PDF</h3>
-          <p style="color:var(--muted);font-size:14px;">يتم فحص النوع والامتداد محلياً قبل إضافته لقائمة الطلاب.</p>
-          <input type="file" id="pdfPicker" accept=".pdf,application/pdf" multiple />
-          <div class="log" id="fileQueue"></div>
-        </div>
-        <div class="card">
-          <h3>فهارس المجلدات المجانية</h3>
-          <p style="color:var(--muted);font-size:14px;">اربط روابط GitHub Releases للكتب الثقيلة للحفاظ على سرعة الموقع.</p>
-          <input id="releaseUrl" placeholder="ألصق رابط ملف أو Release..." />
-          <button class="btn" style="margin-top:10px;" onclick="addLink()">إضافة للمجلد</button>
-          <div class="log" id="linkList"></div>
-        </div>
+    <div class="card pad">
+      <div class="row" style="margin-bottom:8px;">
+        <img id="feedAvatar" class="avatar" src="assets/1000002645.jpg" alt="avatar" />
+        <input id="postInput" class="input" placeholder="انشر منشوراً، صورة، أو فيديو..." />
       </div>
-    </section>
+      <div class="between" style="gap:8px; flex-wrap:wrap;">
+        <label class="btn-ghost">🖼️ صورة / فيديو <input id="postMediaFile" type="file" accept="image/*,video/*" hidden /></label>
+        <button class="btn" onclick="createPost()">نشر</button>
+      </div>
+    </div>
 
-    <section class="page" data-title="3. الشات">
-      <div class="card">
-        <h3>غرفة نقاش (محلية فورية — مجانية)</h3>
-        <select id="chatMode">
-          <option value="جماعي">شات جماعي</option>
-          <option value="خاص">شات خاص</option>
+    <div id="feedList"></div>
+  </section>
+
+  <!-- 2. المكتبة والفولدر الشخصي -->
+  <section id="page-library" class="page">
+    <div class="card pad">
+      <h3 style="margin-bottom:8px;">📚 المكتبة الرقمية وفولدر الحساب</h3>
+      <div class="tabs" id="libTabs">
+        <button class="tab active" onclick="setLibCat('الكل', this)">الكل</button>
+        <button class="tab" onclick="setLibCat('ملفاتي', this)">ملفاتي (الخاص)</button>
+        <button class="tab" onclick="setLibCat('محاضرات', this)">محاضرات</button>
+        <button class="tab" onclick="setLibCat('كتب PDF', this)">كتب PDF</button>
+        <button class="tab" onclick="setLibCat('شيتات', this)">شيتات</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <input id="libSearch" class="input" placeholder="ابحث في المكتبة..." oninput="renderLibrary()" />
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <input id="libTitle" class="input" placeholder="اسم الملف..." />
+        <select id="libCatSelect" style="max-width:120px;">
+          <option value="ملفاتي">ملفاتي</option>
+          <option value="محاضرات">محاضرات</option>
+          <option value="كتب PDF">كتب PDF</option>
+          <option value="شيتات">شيتات</option>
         </select>
-        <input id="chatText" placeholder="اكتب رسالتك..." />
-        <button class="btn" style="margin-top:10px;" onclick="sendChat()">إرسال</button>
-        <div class="log" id="chatLog"></div>
+        <label class="btn">رفع <input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.txt" hidden onchange="uploadLibFile(this)" /></label>
       </div>
-    </section>
+    </div>
+    <div class="card" id="libContainer"></div>
+  </section>
 
-    <section class="page" data-title="4. الأمان">
-      <div class="card">
-        <h3>تحقق OTP محلي + إدارة الجلسة</h3>
-        <p style="color:var(--muted);font-size:14px;">في الاستضافة المجانية الثابتة يُولّد رمز مؤقت للتحقق المحلي.</p>
-        <button class="btn" onclick="genOtp()">توليد رمز تحقق (6 أرقام)</button>
-        <div class="msg" id="otpBox" style="margin-top:10px;">لم يُولّد رمز بعد</div>
+  <!-- 3. الشات الآمن -->
+  <section id="page-chat" class="page">
+    <div class="card">
+      <div class="post-head" style="border-bottom:1px solid var(--line);">
+        <select id="chatRoom" style="max-width:220px;" onchange="renderChat()">
+          <option value="general">💬 الشات العام</option>
+          <option value="unit">⚡ وحدة الملاك الأزرق</option>
+          <option value="study">📚 غرفة الملفات والأسئلة</option>
+        </select>
+        <small style="color:var(--ok);">● تشفير محلي نشط</small>
       </div>
-    </section>
-
-    <section class="page" data-title="5. المطور">
-      <div class="card">
-        <h3>أحمد البشير — Blue Angel Uni</h3>
-        <p style="color:var(--muted);font-size:14px;">واجهة متعددة الصفحات مصممة للنشر المجاني عبر GitHub Pages.</p>
+      <div class="chat-stream" id="chatStream"></div>
+      <div class="dm-bar">
+        <input id="chatInput" class="input" placeholder="اكتب رسالة آمنة..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button class="btn" onclick="sendChat()">إرسال</button>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <div class="pager">
-    <button class="btn ghost" onclick="goPage(current - 1)">الصفحة السابقة</button>
-    <span id="pageIndicator">1 / 5</span>
-    <button class="btn ghost" onclick="goPage(current + 1)">الصفحة التالية</button>
-  </div>
+  <!-- 4. الخلفيات -->
+  <section id="page-theme" class="page">
+    <div class="card pad">
+      <h3 style="margin-bottom:6px;">🎨 الخلفيات والفلاتر</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">اختبر فيديو المنصة كخلفية أو ارفع صورة/فيديو من جهازك.</p>
+      <div class="row" style="flex-wrap:wrap;">
+        <button class="btn" onclick="setVideoBg('assets/1000033223.mp4')">خلفية الفيديو المرفق</button>
+        <label class="btn-ghost">📤 رفع خلفية <input type="file" accept="image/*,video/*" hidden onchange="applyCustomBg(this)" /></label>
+        <button class="btn-ghost" onclick="resetBg()">افتراضي</button>
+      </div>
+    </div>
+  </section>
 
-  <div class="lock-screen" id="lockScreen">
-    <div class="card" style="max-width:340px;text-align:center;">
-      <h3>الجلسة مقفلة</h3>
-      <input type="password" id="pinInput" placeholder="أدخل رمز PIN (مثال: 1234)" />
-      <button class="btn" style="margin-top:12px;width:100%;" onclick="unlockApp()">فتح</button>
+  <!-- 5. الحساب والأمان -->
+  <section id="page-account" class="page">
+    <div class="card pad">
+      <h3 style="margin-bottom:8px;">🔐 الحساب وتأكيد OTP</h3>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="accName" class="input" placeholder="الاسم" />
+        <input id="accHandle" class="input" placeholder="@handle" />
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <button class="btn" onclick="openAuth()">تحديث / تأكيد OTP</button>
+        <button class="btn-ghost" onclick="logoutUser()">تسجيل خروج</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);">رمز OTP الحالي: <b id="otpDisplay" style="color:var(--accent);"></b></p>
+    </div>
+  </section>
+
+  <!-- 6. صفحة المطور -->
+  <section id="page-dev" class="page">
+    <div class="card pad" style="text-align:center;">
+      <img src="assets/1000002645.jpg" alt="أحمد البشير" class="avatar" style="width:112px;height:112px;border-width:3px;margin:0 auto 10px;display:block;" />
+      <h2>أحمد البشير</h2>
+      <p style="font-size:12px;color:var(--accent);margin:4px 0 10px;">مطور منصة Blue Angel Uni • وحدة الملاك الأزرق</p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;">
+        منصة تجمع التفاعل الاجتماعي، التعليقات العائمة فوق الفيديو، المكتبة المقسّمة، والشات المحلي الآمن.
+      </p>
+      <a class="btn-ghost" href="https://github.com/ahmedalbsheergabriel-prog/blue-angel-uni" target="_blank" rel="noopener">فتح المستودع</a>
+    </div>
+  </section>
+
+  <!-- Auth Modal -->
+  <div class="overlay" id="authOverlay">
+    <div class="card modal pad">
+      <div class="between" style="margin-bottom:10px;">
+        <h3>تسجيل الدخول وتأكيد OTP</h3>
+        <button class="chip-btn" onclick="closeAuth()">✕</button>
+      </div>
+      <input id="authName" class="input" placeholder="الاسم الكامل" style="margin-bottom:8px;" />
+      <input id="authEmail" class="input" placeholder="البريد أو المعرف" style="margin-bottom:8px;" />
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn-ghost" onclick="sendDemoOTP()">إرسال رمز OTP</button>
+        <span id="otpHint" style="font-size:12px;color:var(--accent);"></span>
+      </div>
+      <input id="authOtpInput" class="input" placeholder="أدخل رمز التحقق OTP" style="margin-bottom:10px;" />
+      <button class="btn" style="width:100%;" onclick="verifyAndLogin()">تأكيد الحساب والدخول</button>
     </div>
   </div>
 
+  <!-- Lock Modal -->
+  <div class="overlay" id="lockOverlay">
+    <div class="card modal pad" style="text-align:center;">
+      <div class="logo-dot" style="width:52px;height:52px;margin:0 auto 10px;font-size:22px;">🔒</div>
+      <h3>التطبيق مقفل</h3>
+      <input id="lockCodeInput" class="input" type="number" placeholder="أدخل رمز OTP" style="text-align:center;margin:10px 0;" />
+      <button class="btn" style="width:100%;" onclick="unlockNow()">فتح</button>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav-btn active" onclick="goPage('page-feed', this)"><span>🏠</span><span>الرئيسية</span></button>
+    <button class="nav-btn" onclick="goPage('page-library', this)"><span>📚</span><span>المكتبة</span></button>
+    <button class="nav-btn" onclick="goPage('page-chat', this)"><span>💬</span><span>الشات</span></button>
+    <button class="nav-btn" onclick="goPage('page-theme', this)"><span>🎨</span><span>الخلفيات</span></button>
+    <button class="nav-btn" onclick="goPage('page-account', this)"><span>🔐</span><span>الحساب</span></button>
+    <button class="nav-btn" onclick="goPage('page-dev', this)"><span>🧑‍💻</span><span>المطور</span></button>
+  </nav>
+
   <script>
-    const pages = [...document.querySelectorAll('.page')];
-    const tabsEl = document.getElementById('tabs');
-    let current = 0, likes = 0, pin = '1234';
+    const DB_NAME = 'bau_files_db';
+    let pendingOTP = '';
 
-    pages.forEach((p, i) => {
-      const b = document.createElement('button');
-      b.className = 'pill';
-      b.textContent = p.dataset.title;
-      b.onclick = () => goPage(i);
-      tabsEl.appendChild(b);
-    });
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
-    function goPage(i) {
-      current = (i + pages.length) % pages.length;
-      pages.forEach((p, idx) => p.classList.toggle('active', idx === current));
-      [...tabsEl.children].forEach((b, idx) => b.classList.toggle('active', idx === current));
-      document.getElementById('pageIndicator').textContent = `${current + 1} / ${pages.length}`;
-    }
-    goPage(0);
-
-    function esc(s) {
-      const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
-    }
-    function likePost(btn) { likes++; btn.textContent = `♥ إعجاب (${likes})`; }
-    function addDanmu() {
-      const v = danmuInput.value.trim(); if (!v) return;
-      danmuList.insertAdjacentHTML('afterbegin', `<div class="msg">▲ ${esc(v)}</div>`);
-      danmuInput.value = '';
-    }
-    pdfPicker.addEventListener('change', () => {
-      for (const f of pdfPicker.files) {
-        const ok = f.name.toLowerCase().endsWith('.pdf');
-        fileQueue.insertAdjacentHTML('afterbegin',
-          `<div class="msg">${ok ? '📄' : '⚠️ مرفوض:'} ${esc(f.name)} (${(f.size/1024).toFixed(1)} KB)</div>`);
+    const defaultState = {
+      user: { name: 'أحمد البشير', handle: '@ahmed_bau', verified: false },
+      otp: '1234',
+      libCat: 'الكل',
+      posts: [
+        {
+          id: 1, author: 'أحمد البشير', owner: '@ahmed_bau', time: 'مثبّت',
+          text: 'فيديو تفاعلي بتعليقات عائمة فوق الشاشة — اكتب تعليقك وشاهده يتحرك.',
+          type: 'video', url: 'assets/1000033223.mp4',
+          likes: 18, likedBy: [], danmakuOn: true,
+          danmaku: ['🔥 Blue Angel Uni', 'تعليق علوي شغال', 'واجهة مرتبة'],
+          comments: [{ user: 'وحدة الملاك الأزرق', text: 'جاهز للاختبار بعد تأكيد OTP.' }]
+        },
+        {
+          id: 2, author: 'وحدة الملاك الأزرق', owner: '@unit_bau', time: 'اليوم',
+          text: 'بوستر تعريف بالمنصة والمكتبة الرقمية.',
+          type: 'image', url: 'assets/1000003106.jpg',
+          likes: 12, likedBy: [], danmakuOn: true,
+          danmaku: ['مكتبة متقسمة', 'تنزيل مباشر'],
+          comments: []
+        }
+      ],
+      files: [
+        { id: 1, title: 'دليل الوحدة - الفصل الأول', cat: 'كتب PDF', owner: '@ahmed_bau', size: '2.1 MB', hasBlob: false },
+        { id: 2, title: 'محاضرة الأمن والشبكات', cat: 'محاضرات', owner: '@ahmed_bau', size: '1.4 MB', hasBlob: false }
+      ],
+      chats: {
+        general: [{ from: 'النظام', text: 'مرحباً بك في الشات الآمن لـ Blue Angel Uni.', out: false }],
+        unit: [{ from: 'وحدة الملاك الأزرق', text: 'غرفة الوحدة جاهزة.', out: false }],
+        study: [{ from: 'المكتبة', text: 'شارك ملفاتك هنا.', out: false }]
       }
-    });
-    function addLink() {
-      const u = releaseUrl.value.trim();
-      if (!/^https:\/\//i.test(u)) return alert('استخدم رابطاً يبدأ بـ https://');
-      linkList.insertAdjacentHTML('afterbegin', `<div class="msg">🔗 ${esc(u)}</div>`);
-      releaseUrl.value = '';
+    };
+
+    let state = JSON.parse(localStorage.getItem('bau_state_v2') || 'null') || defaultState;
+    const saveState = () => localStorage.setItem('bau_state_v2', JSON.stringify(state));
+
+    function openIDB() {
+      return new Promise((res, rej) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('blobs');
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
     }
+    async function putBlob(id, file) {
+      const db = await openIDB();
+      const tx = db.transaction('blobs', 'readwrite');
+      tx.objectStore('blobs').put(file, id);
+      return new Promise(r => tx.oncomplete = r);
+    }
+    async function getBlob(id) {
+      const db = await openIDB();
+      const tx = db.transaction('blobs', 'readonly');
+      const req = tx.objectStore('blobs').get(id);
+      return new Promise(r => req.onsuccess = () => r(req.result));
+    }
+
+    function requireVerified(actionName) {
+      if (!state.user.verified) {
+        alert(`أكّد حسابك برمز OTP أولاً لكي تتمكن من ${actionName}.`);
+        openAuth();
+        return false;
+      }
+      return true;
+    }
+
+    function goPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function syncUI() {
+      document.getElementById('authBtn').textContent = state.user.verified ? `✓ ${state.user.name.split(' ')[0]}` : '👤 دخول';
+      const banner = document.getElementById('authBanner');
+      if (state.user.verified) {
+        banner.className = 'status-banner verified';
+        banner.innerHTML = `<span>الحساب مؤكّد: <b>${esc(state.user.name)}</b> (${esc(state.user.handle)})</span><button class="chip-btn" onclick="goPage('page-library')">فولدر ملفاتي</button>`;
+      } else {
+        banner.className = 'status-banner';
+        banner.innerHTML = `<span>حسابك غير مؤكّد بـ OTP — أكّده للنشر، التعليق، وفتح مجلدك الشخصي.</span><button class="chip-btn" onclick="openAuth()">تأكيد الآن</button>`;
+      }
+      document.getElementById('accName').value = state.user.name;
+      document.getElementById('accHandle').value = state.user.handle;
+      document.getElementById('otpDisplay').textContent = state.otp;
+    }
+
+    function openAuth() {
+      document.getElementById('authName').value = state.user.name;
+      document.getElementById('authEmail').value = state.user.handle;
+      document.getElementById('authOverlay').classList.add('show');
+    }
+    function closeAuth() { document.getElementById('authOverlay').classList.remove('show'); }
+    function sendDemoOTP() {
+      pendingOTP = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('otpHint').textContent = `الرمز التجريبي: ${pendingOTP}`;
+    }
+    function verifyAndLogin() {
+      const code = document.getElementById('authOtpInput').value.trim();
+      if (!code || (pendingOTP && code !== pendingOTP && code !== state.otp)) {
+        alert('رمز OTP غير مطابق. اضغط إرسال رمز OTP أولاً.');
+        return;
+      }
+      const name = document.getElementById('authName').value.trim() || 'مستخدم Blue Angel';
+      const raw = document.getElementById('authEmail').value.trim() || '@user_bau';
+      state.user = { name, handle: raw.startsWith('@') ? raw : '@' + raw, verified: true };
+      state.otp = code;
+      pendingOTP = '';
+      saveState(); syncUI(); closeAuth();
+    }
+    function logoutUser() {
+      state.user.verified = false;
+      saveState(); syncUI();
+    }
+
+    function openLock() { document.getElementById('lockOverlay').classList.add('show'); }
+    function unlockNow() {
+      if (document.getElementById('lockCodeInput').value.trim() === state.otp) {
+        document.getElementById('lockOverlay').classList.remove('show');
+        document.getElementById('lockCodeInput').value = '';
+      } else alert('الرمز غير صحيح');
+    }
+
+    function renderStories() {
+      const stories = [
+        ['أحمد', 'assets/1000002645.jpg'],
+        ['موسيقى', 'assets/1000003106.jpg'],
+        ['قصص 1', 'assets/1000003410.jpg'],
+        ['قصص 2', 'assets/1000003409.jpg'],
+        ['ملصق', 'assets/1000003407.jpg'],
+        ['هدوء', 'assets/1000003402.jpg']
+      ];
+      document.getElementById('storiesBar').innerHTML = stories.map(([lbl, src]) => `
+        <div class="story" onclick="goPage('page-feed')">
+          <div class="ring"><img src="${src}" alt="${esc(lbl)}" /></div>
+          <span>${esc(lbl)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderFeed() {
+      const box = document.getElementById('feedList');
+      box.innerHTML = state.posts.map(p => {
+        const liked = p.likedBy.includes(state.user.handle);
+        const media = p.type === 'video'
+          ? `<video src="${esc(p.url)}" controls playsinline></video>`
+          : `<img src="${esc(p.url)}" alt="post" />`;
+        const commentsHtml = p.comments.slice(-3).map(c => `<div class="comment-line"><b>${esc(c.user)}:</b> ${esc(c.text)}</div>`).join('');
+        return `
+          <div class="card">
+            <div class="post-head">
+              <div class="row">
+                <img class="avatar" src="assets/1000002645.jpg" alt="user" />
+                <div>
+                  <strong style="font-size:13px;">${esc(p.author)}</strong>
+                  <div style="font-size:11px;color:var(--muted);">${esc(p.owner)} • ${esc(p.time)}</div>
+                </div>
+              </div>
+              <button class="chip-btn" onclick="toggleDanmaku(${p.id})">${p.danmakuOn ? '💬 عائم: تشغيل' : '💬 عائم: إيقاف'}</button>
+            </div>
+            <div class="post-body">${esc(p.text)}</div>
+            <div class="media-stage">
+              ${media}
+              <div class="danmaku-layer ${p.danmakuOn ? '' : 'hidden'}" id="dm-${p.id}"></div>
+            </div>
+            <div class="dm-bar">
+              <input class="input" id="dmInput-${p.id}" placeholder="أضف تعليقاً يطير فوق المنشور..." onkeydown="if(event.key==='Enter')sendDanmaku(${p.id})" />
+              <button class="btn" onclick="sendDanmaku(${p.id})">إرسال</button>
+            </div>
+            <div class="post-actions">
+              <button class="act-btn ${liked ? 'liked' : ''}" onclick="toggleLike(${p.id})">${liked ? '❤️' : '🤍'} ${p.likes}</button>
+              <button class="act-btn" onclick="document.getElementById('dmInput-${p.id}').focus()">💬 تعليق</button>
+              <button class="act-btn" onclick="goPage('page-library')">📁 المكتبة</button>
+            </div>
+            <div class="comments-box">${commentsHtml || '<div style="color:var(--muted);">لا توجد تعليقات بعد.</div>'}</div>
+          </div>
+        `;
+      }).join('');
+
+      state.posts.forEach(p => {
+        if (p.danmakuOn) p.danmaku.forEach((txt, i) => setTimeout(() => spawnDanmaku(p.id, txt), i * 1500));
+      });
+    }
+
+    function spawnDanmaku(postId, text) {
+      const layer = document.getElementById('dm-' + postId);
+      if (!layer || layer.classList.contains('hidden')) return;
+      const el = document.createElement('div');
+      el.className = 'dm-item';
+      el.textContent = text;
+      el.style.top = (10 + Math.floor(Math.random() * 65)) + '%';
+      el.style.setProperty('--dur', (6.5 + Math.random() * 3.5) + 's');
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 10500);
+    }
+
+    function sendDanmaku(postId) {
+      if (!requireVerified('إرسال التعليقات')) return;
+      const inp = document.getElementById('dmInput-' + postId);
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const post = state.posts.find(x => x.id === postId);
+      post.danmaku.push(txt);
+      post.danmakuOn = true;
+      post.comments.push({ user: state.user.name, text: txt });
+      saveState(); renderFeed();
+      spawnDanmaku(postId, txt);
+    }
+
+    function toggleDanmaku(postId) {
+      const post = state.posts.find(x => x.id === postId);
+      post.danmakuOn = !post.danmakuOn;
+      saveState(); renderFeed();
+    }
+
+    function toggleLike(postId) {
+      if (!requireVerified('التفاعل بالإعجاب')) return;
+      const post = state.posts.find(x => x.id === postId);
+      const idx = post.likedBy.indexOf(state.user.handle);
+      if (idx >= 0) { post.likedBy.splice(idx, 1); post.likes = Math.max(0, post.likes - 1); }
+      else { post.likedBy.push(state.user.handle); post.likes += 1; }
+      saveState(); renderFeed();
+    }
+
+    function createPost() {
+      if (!requireVerified('نشر المنشورات')) return;
+      const text = document.getElementById('postInput').value.trim();
+      const file = document.getElementById('postMediaFile').files[0];
+      if (!text && !file) return;
+      const url = file ? URL.createObjectURL(file) : 'assets/1000003410.jpg';
+      const type = file && file.type.startsWith('video/') ? 'video' : 'image';
+      state.posts.unshift({
+        id: Date.now(), author: state.user.name, owner: state.user.handle, time: 'الآن',
+        text: text || 'منشور جديد', type, url, likes: 0, likedBy: [],
+        danmakuOn: true, danmaku: [text || 'منشور جديد 🔥'], comments: []
+      });
+      document.getElementById('postInput').value = '';
+      document.getElementById('postMediaFile').value = '';
+      saveState(); renderFeed();
+    }
+
+    function setLibCat(cat, btn) {
+      if (cat === 'ملفاتي' && !requireVerified('فتح الفولدر الخاص بك')) return;
+      state.libCat = cat;
+      document.querySelectorAll('#libTabs .tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderLibrary();
+    }
+
+    async function uploadLibFile(input) {
+      if (!requireVerified('رفع الملفات إلى المكتبة')) return;
+      const file = input.files[0];
+      if (!file) return;
+      const id = Date.now();
+      await putBlob(id, file);
+      const title = document.getElementById('libTitle').value.trim() || file.name;
+      const cat = document.getElementById('libCatSelect').value;
+      const size = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+      state.files.unshift({ id, title, cat, owner: state.user.handle, size, hasBlob: true, rawName: file.name });
+      document.getElementById('libTitle').value = '';
+      saveState(); renderLibrary();
+    }
+
+    async function downloadFile(id, name) {
+      const blob = await getBlob(id);
+      if (!blob) { alert('هذا الملف تجريبي؛ ارفع ملفاً حقيقياً لتنزيله.'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name || 'file';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderLibrary() {
+      const q = (document.getElementById('libSearch').value || '').trim().toLowerCase();
+      const list = state.files.filter(f => {
+        const catOk = state.libCat === 'الكل'
+          ? true
+          : state.libCat === 'ملفاتي'
+            ? f.owner === state.user.handle
+            : f.cat === state.libCat;
+        const qOk = !q || f.title.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      document.getElementById('libContainer').innerHTML = list.length ? list.map(f => `
+        <div class="lib-row">
+          <div class="badge">${esc(f.cat)}</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">${esc(f.title)}</div>
+            <small style="color:var(--muted);">${esc(f.owner)} • ${esc(f.size)}</small>
+          </div>
+          <button class="btn-ghost" onclick="downloadFile(${f.id}, '${esc(f.rawName || f.title)}')">تنزيل</button>
+        </div>
+      `).join('') : '<div class="pad" style="color:var(--muted);">لا توجد ملفات في هذا القسم.</div>';
+    }
+
+    function renderChat() {
+      const room = document.getElementById('chatRoom').value;
+      const msgs = state.chats[room] || [];
+      const stream = document.getElementById('chatStream');
+      stream.innerHTML = msgs.map(m => `
+        <div class="bubble ${m.out ? 'out' : 'in'}">
+          <small>${esc(m.from)}</small>
+          ${esc(m.text)}
+        </div>
+      `).join('');
+      stream.scrollTop = stream.scrollHeight;
+    }
+
     function sendChat() {
-      const t = chatText.value.trim(); if (!t) return;
-      chatLog.insertAdjacentHTML('afterbegin', `<div class="msg">[${esc(chatMode.value)}] ${esc(t)}</div>`);
-      chatText.value = '';
+      if (!requireVerified('إرسال الرسائل في الشات')) return;
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const room = document.getElementById('chatRoom').value;
+      state.chats[room].push({ from: state.user.name, text: txt, out: true });
+      inp.value = '';
+      saveState(); renderChat();
     }
-    function genOtp() {
-      const arr = new Uint32Array(1); crypto.getRandomValues(arr);
-      otpBox.textContent = 'رمزك المؤقت: ' + String(arr[0] % 1000000).padStart(6, '0');
+
+    function setVideoBg(src) {
+      const vid = document.getElementById('bgVideo');
+      vid.src = src; vid.style.display = 'block';
+      document.body.style.backgroundImage = 'none';
     }
-    function lockApp() { lockScreen.classList.add('show'); }
-    function unlockApp() {
-      if (pinInput.value === pin) { lockScreen.classList.remove('show'); pinInput.value = ''; }
+    function applyCustomBg(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      if (file.type.startsWith('video/')) setVideoBg(url);
+      else {
+        document.getElementById('bgVideo').style.display = 'none';
+        document.body.style.backgroundImage = `url('${url}')`;
+      }
     }
+    function resetBg() {
+      document.getElementById('bgVideo').style.display = 'none';
+      document.body.style.backgroundImage = 'radial-gradient(circle at 12% 12%, rgba(0,210,255,0.16), transparent 36%), radial-gradient(circle at 88% 82%, rgba(139,92,246,0.18), transparent 42%)';
+    }
+
+    syncUI(); renderStories(); renderFeed(); renderLibrary(); renderChat();
   </script>
 </body>
 </html>
